@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#10233f" />
+  <title>إدارة الطلبات | BENO STORE</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <main class="admin-shell">
+    <section class="auth-view" id="authView" aria-labelledby="loginTitle">
+      <a class="auth-brand" href="/" aria-label="العودة إلى موقع BENO STORE">
+        <span class="auth-mark">B</span>
+        <span><b>BENO STORE</b><small>ORDER MANAGEMENT</small></span>
+      </a>
+      <div class="login-card">
+        <span class="eyebrow"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> منطقة إدارة محمية</span>
+        <h1 id="loginTitle">تسجيل دخول الإدارة</h1>
+        <p>استخدم حساب Supabase المصرّح له للوصول إلى طلبات العملاء وإدارتها.</p>
+        <form id="loginForm" novalidate>
+          <label>البريد الإلكتروني
+            <input id="emailInput" type="email" autocomplete="email" placeholder="admin@benostor.com" required />
+          </label>
+          <label>كلمة المرور
+            <span class="password-field"><input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••" required /><button id="togglePassword" type="button" aria-label="إظهار كلمة المرور"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></span>
+          </label>
+          <p class="form-message" id="loginMessage" role="alert" aria-live="polite"></p>
+          <button class="button button-primary" id="loginButton" type="submit"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> دخول لوحة التحكم</button>
+        </form>
+        <small>يتم التحقق من الصلاحيات على الخادم قبل عرض أي بيانات.</small>
+      </div>
+      <p class="auth-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> BENO STORE · لوحة طلبات خاصة</p>
+    </section>
+
+    <section class="dashboard-view" id="dashboardView" hidden>
+      <header class="dashboard-header">
+        <a class="dashboard-brand" href="/" aria-label="العودة إلى موقع BENO STORE"><span class="auth-mark">B</span><span><b>BENO STORE</b><small>ADMIN DASHBOARD</small></span></a>
+        <div class="header-actions"><a href="/" target="_blank" rel="noopener noreferrer" class="visit-site"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>عرض الموقع</span></a><button id="logoutButton" class="logout-button" type="button"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i><span>تسجيل الخروج</span></button></div>
+      </header>
+
+      <div class="dashboard-content">
+        <div class="welcome-row">
+          <div><span class="eyebrow"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> مركز متابعة العملاء</span><h1>الطلبات <em>والاستفسارات</em></h1><p id="managerLabel">جارٍ التحقق من صلاحيات الحساب...</p></div>
+          <button id="refreshButton" class="refresh-button" type="button"><i class="fa-solid fa-rotate" aria-hidden="true"></i> تحديث البيانات</button>
+        </div>
+
+        <section class="stats-grid" aria-label="ملخص الطلبات">
+          <article class="stat-card total"><span class="stat-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><div><small>إجمالي الطلبات</small><strong id="totalCount">—</strong></div></article>
+          <article class="stat-card new"><span class="stat-icon"><i class="fa-solid fa-sparkles" aria-hidden="true"></i></span><div><small>طلبات جديدة</small><strong id="newCount">—</strong></div></article>
+          <article class="stat-card progress"><span class="stat-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span><div><small>قيد المتابعة</small><strong id="progressCount">—</strong></div></article>
+          <article class="stat-card complete"><span class="stat-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><div><small>مكتملة</small><strong id="completeCount">—</strong></div></article>
+        </section>
+
+        <section class="orders-card" aria-labelledby="ordersTitle">
+          <div class="orders-card-head"><div><h2 id="ordersTitle">قائمة الطلبات</h2><p>تابع طلبات الموقع وحدّث الحالة والملاحظات الداخلية.</p></div><span class="result-count" id="resultCount">—</span></div>
+          <div class="order-tools">
+            <label class="search-field"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search" placeholder="ابحث بالاسم أو رقم الهاتف" /></label>
+            <label class="select-field"><span>الحالة</span><select id="statusFilter"><option value="">كل الحالات</option><option value="new">جديد</option><option value="contacted">تم التواصل</option><option value="in_progress">قيد المتابعة</option><option value="completed">مكتمل</option><option value="cancelled">ملغي</option></select></label>
+          </div>
+          <div class="orders-layout">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>العميل</th><th>الخدمة</th><th>الحالة</th><th>تاريخ الطلب</th><th></th></tr></thead>
+                <tbody id="ordersTable"><tr><td colspan="5" class="loading-cell"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> جارٍ تحميل الطلبات...</td></tr></tbody>
+              </table>
+              <div class="empty-state" id="emptyState" hidden><span><i class="fa-regular fa-folder-open" aria-hidden="true"></i></span><h3>لا توجد طلبات مطابقة</h3><p>جرّب تغيير البحث أو فلتر الحالة.</p></div>
+            </div>
+            <aside class="order-detail" id="orderDetail" aria-live="polite">
+              <div class="detail-placeholder"><span><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i></span><h3>اختر طلبًا</h3><p>اضغط على أي صف لعرض البيانات وتحديث المتابعة.</p></div>
+              <form id="detailForm" hidden>
+                <div class="detail-title"><span class="detail-avatar" id="detailAvatar">—</span><div><h3 id="detailName">—</h3><p id="detailDate">—</p></div></div>
+                <dl class="contact-details"><div><dt>رقم التواصل</dt><dd id="detailPhone">—</dd></div><div><dt>الخدمة المطلوبة</dt><dd id="detailInterest">—</dd></div><div><dt>الموقع</dt><dd id="detailLocation">—</dd></div><div><dt>المصدر</dt><dd id="detailSource">—</dd></div></dl>
+                <div class="message-box" id="detailMessage" hidden><span>رسالة العميل</span><p></p></div>
+                <label class="status-control">حالة الطلب<select id="detailStatus"><option value="new">جديد</option><option value="contacted">تم التواصل</option><option value="in_progress">قيد المتابعة</option><option value="completed">مكتمل</option><option value="cancelled">ملغي</option></select></label>
+                <label class="note-control">ملاحظة داخلية<textarea id="detailNote" rows="4" maxlength="2000" placeholder="أضف ملاحظة لفريق العمل فقط..."></textarea></label>
+                <p class="form-message" id="saveMessage" role="status" aria-live="polite"></p>
+                <button class="button button-primary" id="saveButton" type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> حفظ التحديث</button>
+              </form>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div class="admin-toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

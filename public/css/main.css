@@ -197,7 +197,16 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .contact-modal { width: min(calc(100% - 36px), 445px); padding: 28px; border: 1px solid var(--color-border); border-radius: 18px; color: var(--color-text); background: #fff; box-shadow: 0 30px 90px rgba(17,24,39,.25); }.contact-modal::backdrop { background: rgba(17,24,39,.46); backdrop-filter: blur(4px); }.modal-close { position: absolute; top: 15px; left: 15px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-text); background: #fff; }.modal-close svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }.modal-brand { direction: ltr; display: flex; align-items: center; gap: 7px; color: var(--color-primary); font-family: var(--font-sans); font-size: 10px; font-weight: 750; letter-spacing: .13em; }.modal-mini-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; background: var(--color-primary); font-size: 13px; }.contact-modal h2 { margin: 16px 0 4px; color: var(--color-text); font-size: 25px; line-height: 1.4; }.contact-modal > p { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 1.8; }.contact-modal form { display: grid; gap: 15px; margin-top: 23px; }.contact-modal label { display: grid; gap: 6px; color: #4a4a50; font-size: 11px; font-weight: 700; }.contact-modal input { width: 100%; height: 45px; padding: 0 12px; border: 1px solid var(--color-border-dark); border-radius: 9px; outline: none; color: var(--color-text); background: #fff; font-size: 12px; }.contact-modal input::placeholder { color: #a0a0a8; }.contact-modal input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(238,97,35,.18); }.contact-modal form .button { width: 100%; margin-top: 2px; }.contact-modal > small { display: block; margin-top: 15px; color: var(--color-text-muted); font-size: 9px; text-align: center; }.toast { position: fixed; z-index: 50; right: 50%; bottom: 24px; display: flex; align-items: center; gap: 9px; width: max-content; max-width: calc(100% - 32px); padding: 11px 15px; border: 1px solid #d7eade; border-radius: 10px; color: #1e5037; background: #fff; box-shadow: var(--shadow-lg); transform: translate(50%, 90px); opacity: 0; transition: transform 280ms ease, opacity 280ms ease; }.toast.show { transform: translate(50%, 0); opacity: 1; }.toast span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; background: var(--color-green); }.toast svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }.toast p { margin: 0; font-size: 11px; font-weight: 700; }.whatsapp-fab { position: fixed; z-index: 18; right: 25px; bottom: 25px; display: grid; place-items: center; width: 55px; height: 55px; border: 2px solid #fff; border-radius: 50%; color: #fff; background: #25d366; box-shadow: 0 12px 28px rgba(17,101,55,.28); transition: transform 180ms ease, box-shadow 180ms ease; }.whatsapp-fab:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 16px 32px rgba(17,101,55,.35); }.whatsapp-fab .fa-whatsapp { font-size: 27px; }.whatsapp-fab span { display: none; }
 
 /* Motion and responsive rules */
-[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 500ms ease, transform 500ms ease; transition-delay: var(--delay, 0ms); }.is-visible { opacity: 1; transform: translateY(0); }
+[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 500ms ease, transform 500ms ease; transition-delay: 0ms; }.is-visible { opacity: 1; transform: translateY(0); }
+[data-reveal][data-delay="80"] { transition-delay: 80ms; }
+[data-reveal][data-delay="100"] { transition-delay: 100ms; }
+[data-reveal][data-delay="120"] { transition-delay: 120ms; }
+[data-reveal][data-delay="150"] { transition-delay: 150ms; }
+[data-reveal][data-delay="160"] { transition-delay: 160ms; }
+[data-reveal][data-delay="180"] { transition-delay: 180ms; }
+[data-reveal][data-delay="200"] { transition-delay: 200ms; }
+[data-reveal][data-delay="240"] { transition-delay: 240ms; }
+[data-reveal][data-delay="320"] { transition-delay: 320ms; }
 @keyframes sweep { to { transform: rotate(360deg); } }
 @media (max-width: 1080px) {
   .main-nav { gap: 20px; }.service-grid { grid-template-columns: repeat(3, 1fr); }.service-card { min-height: 260px; }.connection-grid, .coverage-grid { gap: 52px; }.footer-main { grid-template-columns: 1.1fr .7fr .8fr 1.1fr; gap: 24px; }
@@ -210,3 +219,17 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 }
 @media (max-width: 390px) { .hero-actions { display: grid; grid-template-columns: 1fr; }.hero-actions .button { width: 100%; }.hero-visual { height: 370px; }.trust-list { gap: 11px 6px; }.trust-list > div { font-size: 9px; }.footer-main { gap: 28px 13px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Hidden anti-spam field for the server-side orders endpoint. */
+.form-honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

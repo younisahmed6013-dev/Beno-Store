@@ -12,17 +12,17 @@
   <meta name="color-scheme" content="light" />
 
   <title>BENO STORE | حلول Starlink والإنترنت الفضائي</title>
-  <link rel="canonical" href="https://beno-store-git-main-dev-6329.vercel.app/" />
-  <link rel="alternate" hreflang="ar" href="https://beno-store-git-main-dev-6329.vercel.app/" />
-  <link rel="alternate" hreflang="x-default" href="https://beno-store-git-main-dev-6329.vercel.app/" />
+  <link rel="canonical" href="https://www.benostor.com/" />
+  <link rel="alternate" hreflang="ar" href="https://www.benostor.com/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.benostor.com/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BENO STORE" />
   <meta property="og:title" content="BENO STORE | حلول Starlink والإنترنت الفضائي" />
   <meta property="og:description" content="حلول Starlink والإنترنت الفضائي: اشتراكات، أجهزة، تركيب احترافي، تجديد، ودعم فني." />
-  <meta property="og:url" content="https://beno-store-git-main-dev-6329.vercel.app/" />
-  <meta property="og:image" content="https://beno-store-git-main-dev-6329.vercel.app/assets/social/og-benostore-starlink.png" />
-  <meta property="og:image:secure_url" content="https://beno-store-git-main-dev-6329.vercel.app/assets/social/og-benostore-starlink.png" />
+  <meta property="og:url" content="https://www.benostor.com/" />
+  <meta property="og:image" content="https://www.benostor.com/assets/social/og-benostore-starlink.png" />
+  <meta property="og:image:secure_url" content="https://www.benostor.com/assets/social/og-benostore-starlink.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BENO STORE | حلول Starlink والإنترنت الفضائي" />
   <meta name="twitter:description" content="حلول Starlink والإنترنت الفضائي للمنازل والأعمال." />
-  <meta name="twitter:image" content="https://beno-store-git-main-dev-6329.vercel.app/assets/social/og-benostore-starlink.png" />
+  <meta name="twitter:image" content="https://www.benostor.com/assets/social/og-benostore-starlink.png" />
   <meta name="twitter:image:alt" content="BENO STORE — Starlink and satellite internet solutions" />
 
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
@@ -50,21 +50,21 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://beno-store-git-main-dev-6329.vercel.app/#website",
-        "url": "https://beno-store-git-main-dev-6329.vercel.app/",
+        "@id": "https://www.benostor.com/#website",
+        "url": "https://www.benostor.com/",
         "name": "BENO STORE",
         "description": "BENO STORE provides Starlink and satellite-internet solution guidance, equipment supply, professional installation, renewals, and support.",
         "inLanguage": "ar",
-        "publisher": { "@id": "https://beno-store-git-main-dev-6329.vercel.app/#organization" }
+        "publisher": { "@id": "https://www.benostor.com/#organization" }
       },
       {
         "@type": "Organization",
-        "@id": "https://beno-store-git-main-dev-6329.vercel.app/#organization",
+        "@id": "https://www.benostor.com/#organization",
         "name": "BENO STORE",
-        "url": "https://beno-store-git-main-dev-6329.vercel.app/",
+        "url": "https://www.benostor.com/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://beno-store-git-main-dev-6329.vercel.app/assets/icons/android-chrome-512x512.png",
+          "url": "https://www.benostor.com/assets/icons/android-chrome-512x512.png",
           "width": 512,
           "height": 512
         },
@@ -73,15 +73,15 @@
       },
       {
         "@type": "Service",
-        "@id": "https://beno-store-git-main-dev-6329.vercel.app/#satellite-internet-service",
+        "@id": "https://www.benostor.com/#satellite-internet-service",
         "name": "Starlink and Satellite Internet Solutions",
         "serviceType": "Satellite internet connectivity",
-        "provider": { "@id": "https://beno-store-git-main-dev-6329.vercel.app/#organization" },
+        "provider": { "@id": "https://www.benostor.com/#organization" },
         "description": "Guidance, equipment supply, professional installation, renewal support, and technical support for satellite-internet connectivity."
       },
       {
         "@type": "FAQPage",
-        "@id": "https://beno-store-git-main-dev-6329.vercel.app/#faq",
+        "@id": "https://www.benostor.com/#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -469,8 +469,10 @@
     <p>اترك بياناتك وسيتواصل معك أحد المختصين لتحديد الخطوة المناسبة.</p>
     <form id="contactForm">
       <label>الخدمة المطلوبة<input id="interestInput" name="interest" type="text" readonly /></label>
-      <label>الاسم<input name="name" type="text" placeholder="اسمك الكريم" required /></label>
-      <label>رقم التواصل<input name="phone" type="tel" inputmode="tel" placeholder="07XX XXX XXXX" required /></label>
+      <input id="contactLocationInput" name="location" type="hidden" />
+      <label>الاسم<input name="name" type="text" autocomplete="name" placeholder="اسمك الكريم" required /></label>
+      <label>رقم التواصل<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07XX XXX XXXX" required /></label>
+      <label class="form-honeypot" aria-hidden="true" tabindex="-1">Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
       <button type="submit" class="button button-primary">إرسال الطلب <svg><use href="#i-arrow"/></svg></button>
     </form>
     <small>بالإرسال، أنت توافق على أن نتواصل معك بخصوص طلبك.</small>

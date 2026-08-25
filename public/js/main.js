@@ -53,10 +53,6 @@
 
   // Scroll reveal with individual delays specified in markup.
   const revealElements = $$('[data-reveal]');
-  revealElements.forEach((element) => {
-    const delay = element.dataset.delay;
-    if (delay) element.style.setProperty('--delay', `${delay}ms`);
-  });
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
@@ -116,12 +112,14 @@
   const modal = $('#contactModal');
   const modalClose = $('#modalClose');
   const interestInput = $('#interestInput');
+  const contactLocationInput = $('#contactLocationInput');
   const contactForm = $('#contactForm');
   const toast = $('#toast');
   let toastTimer;
 
-  const openContact = (interest = 'استشارة مجانية') => {
+  const openContact = (interest = 'استشارة مجانية', location = '') => {
     interestInput.value = interest;
+    contactLocationInput.value = location;
     if (typeof modal.showModal === 'function') {
       modal.showModal();
     } else {
@@ -156,90 +154,48 @@
     const clickedOutside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
     if (clickedOutside) closeContact();
   });
-  contactForm.addEventListener('submit', (event) => {
+  // Public orders are written only by the server-side API. The browser never sees
+  // the Supabase secret key or accesses the orders table directly.
+  contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    closeContact();
-    contactForm.reset();
-    showToast('تم استلام طلبك، سنعود إليك قريبًا.');
+    const submitButton = $('button[type="submit"]', contactForm);
+    const originalLabel = submitButton.innerHTML;
+    const formData = new FormData(contactForm);
+    const payload = Object.fromEntries(formData.entries());
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'جارٍ إرسال الطلب...';
+
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.ok === false) {
+        throw new Error(data.message || 'تعذر إرسال الطلب. يرجى المحاولة لاحقًا.');
+      }
+
+      closeContact();
+      contactForm.reset();
+      showToast('تم استلام طلبك، سنعود إليك قريبًا.');
+    } catch (error) {
+      showToast(error.message || 'تعذر إرسال الطلب. يرجى المحاولة لاحقًا.');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = originalLabel;
+    }
   });
 
-  // A small useful interaction for the coverage form.
+  // Coverage checks are converted into tracked order enquiries so the team can
+  // follow them from the admin dashboard after collecting contact information.
   $('#coverageForm').addEventListener('submit', (event) => {
     event.preventDefault();
     const location = $('#locationInput').value.trim();
     if (!location) return;
-    showToast(`سنتحقق من توفر الخدمة في ${location} ونعاود التواصل معك.`);
     event.currentTarget.reset();
+    openContact(`تحقق من تغطية الخدمة في ${location}`, location);
   });
 
-  // Subtle canvas constellation layer.
-  const canvas = $('#spaceCanvas');
-  const context = canvas.getContext('2d', { alpha: true });
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let particles = [];
-  let canvasWidth = 0;
-  let canvasHeight = 0;
-  let dpr = 1;
-  let animationFrame;
-
-  const buildParticles = () => {
-    const amount = Math.max(28, Math.min(70, Math.floor((canvasWidth * canvasHeight) / 23500)));
-    particles = Array.from({ length: amount }, (_, index) => ({
-      x: Math.random() * canvasWidth,
-      y: Math.random() * canvasHeight,
-      r: Math.random() * 1.05 + .24,
-      speed: Math.random() * .10 + .025,
-      drift: (Math.random() - .5) * .09,
-      alpha: Math.random() * .45 + .12,
-      phase: Math.random() * Math.PI * 2,
-      special: index % 11 === 0
-    }));
-  };
-  const resizeCanvas = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvasWidth = window.innerWidth;
-    canvasHeight = window.innerHeight;
-    canvas.width = Math.floor(canvasWidth * dpr);
-    canvas.height = Math.floor(canvasHeight * dpr);
-    canvas.style.width = `${canvasWidth}px`;
-    canvas.style.height = `${canvasHeight}px`;
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildParticles();
-  };
-  const renderSpace = (time = 0) => {
-    context.clearRect(0, 0, canvasWidth, canvasHeight);
-    particles.forEach((particle, index) => {
-      particle.y -= particle.speed;
-      particle.x += particle.drift;
-      if (particle.y < -8) { particle.y = canvasHeight + 8; particle.x = Math.random() * canvasWidth; }
-      if (particle.x < -8) particle.x = canvasWidth + 8;
-      if (particle.x > canvasWidth + 8) particle.x = -8;
-      const flicker = .75 + Math.sin(time * .0012 + particle.phase) * .25;
-      context.beginPath();
-      context.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2);
-      context.fillStyle = `rgba(145, 213, 255, ${particle.alpha * flicker})`;
-      context.fill();
-      if (particle.special) {
-        const next = particles[(index + 7) % particles.length];
-        const dx = particle.x - next.x;
-        const dy = particle.y - next.y;
-        if (dx * dx + dy * dy < 24000) {
-          context.beginPath();
-          context.moveTo(particle.x, particle.y);
-          context.lineTo(next.x, next.y);
-          context.strokeStyle = 'rgba(76, 167, 255, .055)';
-          context.lineWidth = .6;
-          context.stroke();
-        }
-      }
-    });
-    if (!reduceMotion) animationFrame = requestAnimationFrame(renderSpace);
-  };
-  resizeCanvas();
-  renderSpace();
-  window.addEventListener('resize', () => {
-    cancelAnimationFrame(animationFrame);
-    resizeCanvas();
-    renderSpace();
-  }, { passive: true });
 })();

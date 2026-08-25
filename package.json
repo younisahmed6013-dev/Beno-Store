@@ -1,0 +1,19 @@
+{
+  "name": "beno-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BENO STORE static website, Vercel API functions, Supabase orders backend, and admin dashboard.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod",
+    "check": "node --check lib/http.js && node --check lib/orders.js && node --check lib/rate-limit.js && node --check lib/supabase.js && node --check lib/admin-auth.js && node --check api/orders.js && node --check api/public-config.js && node --check api/admin/orders.js && node --check public/js/main.js && node --check public/admin/admin.js"
+  },
+  "dependencies": {
+    "@supabase/server": "^1.4.1",
+    "ws": "^8.21.3"
+  }
+}

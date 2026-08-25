@@ -4,7 +4,7 @@
 
 ## Canonical website
 
-- [BENO STORE](https://beno-store-git-main-dev-6329.vercel.app/): Main public website, product overview, plans, coverage enquiry, FAQs, and contact actions.
+- [BENO STORE](https://www.benostor.com/): Main public website, product overview, plans, coverage enquiry, FAQs, and contact actions.
 
 ## Primary services
 
@@ -32,7 +32,7 @@
 
 ## Machine-readable references
 
-- [Sitemap](https://beno-store-git-main-dev-6329.vercel.app/sitemap.xml)
-- [Robots policy](https://beno-store-git-main-dev-6329.vercel.app/robots.txt)
+- [Sitemap](https://www.benostor.com/sitemap.xml)
+- [Robots policy](https://www.benostor.com/robots.txt)
 
 Last updated: 2026-08-25

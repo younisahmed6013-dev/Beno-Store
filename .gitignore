@@ -4,6 +4,7 @@ Thumbs.db
 
 # Vercel and local tooling
 .vercel/
+.local/
 node_modules/
 
 # Environment variables
