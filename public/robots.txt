@@ -1,0 +1,5 @@
+# Public crawl policy for BENO STORE
+User-agent: *
+Allow: /
+
+Sitemap: https://beno-store-git-main-dev-6329.vercel.app/sitemap.xml

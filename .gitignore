@@ -1,0 +1,12 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Vercel and local tooling
+.vercel/
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
