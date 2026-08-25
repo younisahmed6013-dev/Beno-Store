@@ -14,6 +14,9 @@
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
 
   <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;700;800&display=swap" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=%REACT_APP_GTAG_ID%"></script>
@@ -25,7 +28,6 @@
   </script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;700;800&display=swap');
     :root {
       --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, Tahoma, sans-serif;
       --color-primary: #ee6123;
@@ -35,10 +37,8 @@
       --color-text-muted: #6e6e73;
       --color-border: #e5e5ea;
       --color-navy: #10233f;
-      --color-bg-dark: #111827;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       min-height: 100vh;
       display: flex;
@@ -75,11 +75,12 @@
       border: 1px solid rgba(238, 97, 35, .10);
       border-radius: 50%;
       box-shadow: 0 0 0 58px rgba(238, 97, 35, .035);
+      pointer-events: none;
     }
 
     .brand { direction: ltr; display: inline-flex; align-items: center; gap: 9px; margin-bottom: 48px; position: relative; z-index: 1; }
-    .brand:hover .brand-mark { filter: drop-shadow(0 4px 8px rgba(16, 35, 63, .15)); }
     .brand-mark { display: grid; width: 44px; height: 44px; filter: drop-shadow(0 3px 5px rgba(16, 35, 63, .11)); transition: filter 180ms ease; }
+    .brand:hover .brand-mark { filter: drop-shadow(0 4px 8px rgba(16, 35, 63, .18)); }
     .brand-mark svg { width: 100%; height: 100%; }
     .brand-type { display: flex; flex-direction: column; align-items: center; line-height: 1; }
     .brand-type b { color: var(--color-navy); font-size: 17px; font-weight: 800; letter-spacing: .09em; }
@@ -96,7 +97,6 @@
       color: var(--color-primary);
       opacity: .10;
       user-select: none;
-      font-family: var(--font-sans);
     }
     .error-title {
       position: relative;
