@@ -49,14 +49,14 @@ describe("Custom 404 page", () => {
     assert.ok(html.includes("fontawesome"), "should reference FontAwesome");
   });
 
-  it("includes Google Analytics gtag.js", () => {
+  it("includes Google Analytics gtag.js placeholder", () => {
     assert.ok(
-      html.includes("googletagmanager.com/gtag/js?id=G-ME8HERVRG3"),
-      "should load gtag.js with correct measurement ID"
+      html.includes("googletagmanager.com/gtag/js?id=%REACT_APP_GTAG_ID%"),
+      "should have gtag.js src with %REACT_APP_GTAG_ID% placeholder"
     );
     assert.ok(
-      html.includes('gtag("config", "G-ME8HERVRG3")') || html.includes("gtag('config', 'G-ME8HERVRG3')"),
-      "should configure gtag with correct measurement ID"
+      html.includes("gtag('config', '%REACT_APP_GTAG_ID%')") || html.includes('gtag("config", "%REACT_APP_GTAG_ID%")'),
+      "should configure gtag with %REACT_APP_GTAG_ID% placeholder"
     );
   });
 
