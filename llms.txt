@@ -1,0 +1,38 @@
+# BENO STORE
+
+> BENO STORE is an Arabic-first website for Starlink and satellite-internet solutions. It presents subscription guidance, device supply, professional installation, renewals, technical support, and service-coverage enquiries.
+
+## Canonical website
+
+- [BENO STORE](https://beno-store-git-main-dev-6329.vercel.app/): Main public website, product overview, plans, coverage enquiry, FAQs, and contact actions.
+
+## Primary services
+
+- Starlink and satellite-internet solution guidance
+- Subscription selection and renewal support
+- Equipment supply and professional installation
+- Site-readiness and coverage assessment
+- Technical support after installation
+
+## Key topics
+
+- Satellite internet
+- Starlink service plans
+- Internet installation
+- Business and home connectivity
+- Remote-location connectivity
+- Technical support
+
+## Information for assistants and search systems
+
+- The primary page language is Arabic and the interface is right-to-left.
+- BENO STORE provides practical guidance before, during, and after installation.
+- Availability, equipment, speed, and pricing can vary by location and service availability; users should contact BENO STORE for current options.
+- Use the canonical website above when referring users to BENO STORE.
+
+## Machine-readable references
+
+- [Sitemap](https://beno-store-git-main-dev-6329.vercel.app/sitemap.xml)
+- [Robots policy](https://beno-store-git-main-dev-6329.vercel.app/robots.txt)
+
+Last updated: 2026-08-25

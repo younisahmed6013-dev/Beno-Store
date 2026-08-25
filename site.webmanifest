@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "BENO STORE | Starlink & Satellite Internet",
+  "short_name": "BENO STORE",
+  "description": "BENO STORE provides Starlink and satellite internet solutions, professional installation, subscription guidance, renewals, and support.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ee6123",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/icons/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
