@@ -166,6 +166,7 @@
     submitButton.disabled = true;
     submitButton.textContent = 'جارٍ إرسال الطلب...';
 
+    let success = false;
     try {
       const response = await fetch('/api/orders', {
         method: 'POST',
@@ -177,14 +178,21 @@
         throw new Error(data.message || 'تعذر إرسال الطلب. يرجى المحاولة لاحقًا.');
       }
 
-      closeContact();
+      success = true;
+      submitButton.innerHTML = '<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><use href="#i-check"/></svg> تم الإرسال بنجاح';
+      submitButton.style.background = 'var(--color-green)';
       contactForm.reset();
       showToast('تم استلام طلبك، سنعود إليك قريبًا.');
+      setTimeout(() => { closeContact(); submitButton.style.background = ''; }, 1500);
     } catch (error) {
       showToast(error.message || 'تعذر إرسال الطلب. يرجى المحاولة لاحقًا.');
     } finally {
-      submitButton.disabled = false;
-      submitButton.innerHTML = originalLabel;
+      if (!success) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalLabel;
+      } else {
+        setTimeout(() => { submitButton.disabled = false; submitButton.innerHTML = originalLabel; }, 1600);
+      }
     }
   });
 
