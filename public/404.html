@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#ee6123" />
+  <title>404 — الصفحة غير موجودة | BENO STORE</title>
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icons/favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="assets/icons/favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180" />
+
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ME8HERVRG3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ME8HERVRG3');
+  </script>
+
+  <style>
+    :root {
+      --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, Tahoma, sans-serif;
+      --color-primary: #ee6123;
+      --color-primary-hover: #d4551e;
+      --color-primary-soft: #fff1eb;
+      --color-text: #1d1d1f;
+      --color-text-muted: #6e6e73;
+      --color-border: #e5e5ea;
+      --color-navy: #10233f;
+      --color-bg-dark: #111827;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--color-text);
+      background: #fff;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .error-page {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+    .brand { direction: ltr; display: inline-flex; align-items: center; gap: 9px; margin-bottom: 48px; }
+    .brand-mark { display: grid; width: 44px; height: 44px; }
+    .brand-mark svg { width: 100%; height: 100%; }
+    .brand-type { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+    .brand-type b { color: var(--color-navy); font-size: 17px; font-weight: 800; letter-spacing: .09em; }
+    .brand-type small { display: flex; align-items: center; gap: 4px; margin-top: 3px; color: #367aca; font-size: 6px; font-weight: 700; letter-spacing: .23em; }
+    .brand-type small i { display: block; width: 9px; height: 1px; background: #62a9e7; }
+
+    .error-code {
+      font-size: clamp(100px, 18vw, 180px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.06em;
+      color: var(--color-primary);
+      opacity: .12;
+      user-select: none;
+    }
+    .error-title {
+      margin-top: -20px;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.3;
+    }
+    .error-desc {
+      margin-top: 14px;
+      max-width: 420px;
+      color: var(--color-text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 2px solid transparent;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .button-primary { color: #fff; background: var(--color-primary); box-shadow: 0 7px 16px rgba(238, 97, 35, .20); }
+    .button-primary:hover { background: var(--color-primary-hover); box-shadow: 0 10px 20px rgba(212, 85, 30, .28); }
+    .button-ghost { border-color: var(--color-primary); color: var(--color-primary); background: transparent; }
+    .button-ghost:hover { background: rgba(238, 97, 35, .08); }
+
+    .error-illustration {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--color-text-muted);
+      font-size: 12px;
+    }
+    .error-illustration .fa-satellite-dish { color: var(--color-primary); font-size: 22px; }
+
+    .site-footer {
+      padding: 24px;
+      background: #0b1220;
+      text-align: center;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #a9b2c3;
+      font-size: 11px;
+    }
+    .site-footer a { color: #fff; transition: color 180ms ease; }
+    .site-footer a:hover { color: var(--color-primary); }
+
+    @media (max-width: 480px) {
+      .error-actions { flex-direction: column; width: 100%; max-width: 300px; }
+      .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="error-page">
+    <a class="brand" href="/" aria-label="Beno Store - الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="metalRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#78d7ff"/>
+              <stop offset=".32" stop-color="#1766d7"/>
+              <stop offset=".62" stop-color="#8ae3ff"/>
+              <stop offset="1" stop-color="#123a89"/>
+            </linearGradient>
+            <linearGradient id="archFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1c84ef"/>
+              <stop offset="1" stop-color="#4bd0ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="43" fill="#071b48" stroke="url(#metalRing)" stroke-width="7"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#a8edff" stroke-opacity=".3" stroke-width="1"/>
+          <text x="50" y="69" text-anchor="middle" fill="#fff" font-size="57" font-weight="800" font-family="Arial, sans-serif">B</text>
+          <path d="M18 61C31 30 58 23 84 37" fill="none" stroke="url(#archFill)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M20 59C33 29 59 23 83 36" fill="none" stroke="#d8f8ff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-type"><b>BENO</b><small><i></i> STORE <i></i></small></span>
+    </a>
+
+    <div class="error-code" aria-hidden="true">404</div>
+    <h1 class="error-title">الصفحة غير موجودة</h1>
+    <p class="error-desc">يبدو أن الصفحة التي تبحث عنها لم تعد متاحة أو أن الرابط غير صحيح. لا تقلق، يمكنك العودة إلى الصفحة الرئيسية.</p>
+
+    <div class="error-actions">
+      <a class="button button-primary" href="/">
+        العودة للرئيسية
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="button button-ghost" type="button" onclick="history.back()">
+        الرجوع للخلف
+      </button>
+    </div>
+
+    <div class="error-illustration">
+      <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+      <span>اتصل بلا حدود مع BENO STORE</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <script>document.write(new Date().getFullYear())</script> BENO STORE. جميع الحقوق محفوظة.</span>
+      <a href="https://www.benostor.com">benostor.com</a>
+    </div>
+  </footer>
+</body>
+</html>
