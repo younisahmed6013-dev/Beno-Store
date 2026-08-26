@@ -6,27 +6,23 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 
 const envPath = resolve(root, ".env");
-let envContent;
+let vars = {};
+
 try {
-  envContent = readFileSync(envPath, "utf8");
+  const envContent = readFileSync(envPath, "utf8");
+  for (const line of envContent.split("\n")) {
+    if (line && !line.startsWith("#") && line.includes("=")) {
+      const idx = line.indexOf("=");
+      vars[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+    }
+  }
 } catch {
-  console.error("No .env file found. Copy .env.example to .env and set REACT_APP_GTAG_ID.");
-  process.exit(1);
+  console.warn("No .env file found — falling back to process.env (Vercel build).");
 }
 
-const vars = Object.fromEntries(
-  envContent
-    .split("\n")
-    .filter((line) => line && !line.startsWith("#") && line.includes("="))
-    .map((line) => {
-      const idx = line.indexOf("=");
-      return [line.slice(0, idx).trim(), line.slice(idx + 1).trim()];
-    })
-);
-
-const gtagId = vars.REACT_APP_GTAG_ID;
+const gtagId = vars.REACT_APP_GTAG_ID || process.env.REACT_APP_GTAG_ID;
 if (!gtagId) {
-  console.error("REACT_APP_GTAG_ID is not set in .env");
+  console.error("REACT_APP_GTAG_ID is not set in .env or environment.");
   process.exit(1);
 }
 
