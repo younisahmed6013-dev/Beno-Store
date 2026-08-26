@@ -161,7 +161,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .hero-image-wrap { position: absolute; z-index: 2; inset: 17px 9px 17px 25px; overflow: visible; background: transparent; }
 .hero-image-wrap::before { content: ""; display: none; }
 .hero-image-wrap::after { content: ""; display: none; }
-.hero-image-wrap img { width: 100%; height: 100%; object-fit: contain; }
+.hero-image-wrap img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .image-glow { position: absolute; z-index: 1; top: 3px; right: 0; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(238,97,35,.14), transparent 68%); }
 .dish-lens-flare { position: absolute; z-index: 3; top: 47%; right: 18%; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 4px rgba(135,220,255,.8); }
 .signal-orbit { position: absolute; z-index: 0; border: 1px dashed rgba(238,97,35,.28); border-radius: 50%; }.orbit-one { top: 112px; right: -9px; width: 475px; height: 265px; transform: rotate(-27deg); }.orbit-two { top: 91px; right: -52px; width: 555px; height: 310px; border-color: rgba(37,99,235,.14); transform: rotate(-27deg); }
